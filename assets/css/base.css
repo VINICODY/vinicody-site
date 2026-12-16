@@ -1,0 +1,128 @@
+/* Vinicody: base comum (paleta da landing antiga, sem Bootstrap) */
+
+:root {
+    --vc-bg: #080c14;
+    --vc-surface: #0d1424;
+    --vc-surface2: #111a2e;
+    --vc-border: rgba(99, 102, 241, 0.18);
+    --vc-primary: #6366f1;
+    --vc-purple: #8b5cf6;
+    --vc-pink: #ec4899;
+    --vc-cyan: #22d3ee;
+    --vc-green: #10b981;
+    --vc-yellow: #f59e0b;
+    --vc-wa: #25d366;
+    --vc-text: #e2e8f0;
+    --vc-soft: #94a3b8;
+    --vc-muted: #64748b;
+    --vc-grad: linear-gradient(135deg, #6366f1, #8b5cf6, #ec4899);
+    --vc-grad2: linear-gradient(135deg, #22d3ee, #6366f1);
+    --vc-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    --vc-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: var(--vc-font);
+    background: var(--vc-bg);
+    color: var(--vc-text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid #a5b4fc;
+    outline-offset: 3px;
+}
+
+.gradient-text {
+    background: var(--vc-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.vc-sprite {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+}
+
+.ico {
+    width: 1.1em;
+    height: 1.1em;
+    flex-shrink: 0;
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+.vc-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 1.4rem;
+    transform: translateX(-50%) translateY(12px);
+    background: var(--vc-surface2);
+    border: 1px solid var(--vc-border);
+    color: #fff;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 50;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.vc-toast.is-on {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
